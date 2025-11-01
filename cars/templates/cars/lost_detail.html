@@ -1,0 +1,330 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost Car Details | CarTracer</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* Navbar */
+.navbar {
+  background: #0a0a23;
+  padding: 15px 0;
+  transition: background 0.4s ease-in-out;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #00b4d8 !important;
+  transition: color 0.3s;
+}
+
+.navbar-brand:hover {
+  color: #90e0ef !important;
+  transform: scale(1.05);
+}
+
+.nav-link {
+  color: #ddd !important;
+  margin: 0 10px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #00b4d8 !important;
+  transform: translateY(-3px);
+}
+
+.nav-link.active {
+  color: #00b4d8 !important;
+  border-bottom: 2px solid #00b4d8;
+}
+.btn-outline-light {
+  border: 2px solid #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  background: #fff;
+  color: #000;
+  transform: scale(1.05);
+}
+
+
+
+    body {
+      background: #f4f6fb;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      min-height: 100vh;
+      padding: 60px 0;
+    }
+
+    .details-card {
+      display: flex;
+      flex-wrap: wrap;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .details-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 35px rgba(0, 123, 255, 0.2);
+    }
+
+    .details-image {
+      flex: 1 1 50%;
+      max-height: 500px;
+      overflow: hidden;
+    }
+
+    .details-image img {
+      width: 100%;
+      height:100%;
+     object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+
+    .details-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .details-content {
+      flex: 1 1 50%;
+      padding: 2rem;
+      background: #ffffff;
+    }
+
+    .details-content h2 {
+      font-weight: 700;
+      color: #0056b3;
+      margin-bottom: 20px;
+    }
+
+    .details-content p {
+      margin: 10px 0;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .details-content strong {
+      color: #222;
+    }
+
+    .icon {
+      color: #007bff;
+      margin-right: 8px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: linear-gradient(135deg, #007bff, #00b4ff);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, #0056b3, #0095ff);
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .details-card {
+        flex-direction: column;
+      }
+
+      .details-image, .details-content {
+        flex: 1 1 100%;
+      }
+
+      .details-content {
+        padding: 1.5rem;
+      }
+    }
+    /* Footer Styles */
+.footer {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0a0a23; /* Matches navbar */
+  color: #ddd;
+  padding: 60px 0 20px;
+}
+
+.footer h2,
+.footer h5 {
+  color: #00b4d8;
+  font-weight: 600;
+}
+
+.footer p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer ul li {
+  margin-bottom: 0.6rem;
+}
+
+.footer ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer ul li a:hover {
+  color: #00b4d8;
+  transform: translateX(5px);
+}
+
+.social-icons a {
+  color: #ddd;
+  font-size: 1.3rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #90e0ef;
+  transform: translateY(-4px);
+}
+
+.footer hr {
+  margin: 1.5rem 0;
+  opacity: 0.2;
+  border-color: #00b4d8;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fa-solid fa-car"></i> CarTracer</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="{% url 'index' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Report Lost Car</a></li>
+          <li class="nav-item"><a class="nav-link " href="{% url 'lost_list' %}">Lost Cars</a></li>
+         
+          <!-- 👇 Login Button -->
+        <li class="nav-item ms-2">
+          <a href="{% url 'login' %}" class="btn btn-outline-light px-3 fw-semibold rounded-pill">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </a>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-5">
+    <div class="details-card">
+      <div class="details-image">
+        <img src="{{ lost_car.car_image.url }}" alt="{{ lost_car.car_name }}">
+      </div>
+      <div class="details-content">
+        <h2>{{ lost_car.car_name }}</h2>
+        <p><i class="fa-solid fa-user icon"></i><strong>Owner:</strong> {{ lost_car.owner_name }}</p>
+        <p><i class="fa-solid fa-id-card icon"></i><strong>Car Number:</strong> {{ lost_car.car_number }}</p>
+        <p><i class="fa-solid fa-palette icon"></i><strong>Color:</strong> {{ lost_car.color }}</p>
+        <p><i class="fa-solid fa-calendar-days icon"></i><strong>Missing Date:</strong> {{ lost_car.missing_date }}</p>
+        <p><i class="fa-solid fa-location-dot icon"></i><strong>Last Seen:</strong> {{ lost_car.last_seen }}</p>
+        <p><i class="fa-solid fa-circle-info icon"></i><strong>Details:</strong> {{ lost_car.details }}</p>
+
+        <a href="{% url 'lost_list' %}" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Lost Cars
+        </a>
+      </div>
+    </div>
+  </div>
+
+  
+    {% if user.is_authenticated %}
+      {% if lost_car.owner_name == user.username %}
+        <div class="mt-3">
+          <a href="{% url 'edit_lost_car' lost_car.id %}" class="btn btn-warning me-2">Edit</a>
+          <a href="{% url 'delete_lost_car' lost_car.id %}" class="btn btn-danger">Delete</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  
+  <!-- Footer -->
+<footer class="footer mt-4">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand & About -->
+      <div class="col-lg-4 col-md-6">
+        <h2 class="fw-bold mb-3">CarTracer</h2>
+        <p>
+          CarTracer is your trusted platform to report and recover lost or found cars. 
+          Connect with others, stay informed, and bring your car home safely.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="lost.html">Report Lost Car</a></li>
+          <li><a href="found.html">Report Found Car</a></li>
+         
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Social -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold mb-3">Stay Connected</h5>
+        <p>Follow us on social media and stay updated:</p>
+        <div class="social-icons d-flex gap-3 mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom text-center">
+      <p class="mb-0">&copy; 2025 <strong>CarTracer</strong>. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

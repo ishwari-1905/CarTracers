@@ -1,0 +1,87 @@
+/* Elegant Deep Pastel Login Theme */
+
+body {
+  background: linear-gradient(135deg, #b6a6f5, #cdd4ff);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  color: #2f2f2f;
+}
+
+.login-container {
+  backdrop-filter: blur(14px);
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 20px;
+  padding: 40px 32px;
+  width: 360px;
+  box-shadow: 0 12px 30px rgba(120, 100, 200, 0.25);
+  transition: all 0.3s ease;
+}
+
+.login-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(120, 100, 200, 0.35);
+}
+
+h3 {
+  color: #322d61;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #c3c3ea !important;
+  color: #2f2f2f !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  font-size: 15px !important;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  outline: none !important;
+  box-shadow: 0 0 6px rgba(133, 111, 255, 0.5) !important;
+  border-color: #9d8aff !important;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+.btn-glossy {
+  background: linear-gradient(45deg, #8a7cf5, #7b8eff);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  transition: 0.3s ease;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.btn-glossy:hover {
+  background: linear-gradient(45deg, #7b8eff, #8a7cf5);
+  transform: scale(1.04);
+  box-shadow: 0 0 12px rgba(133, 111, 255, 0.5);
+}
+
+p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.hover-link {
+  color: #7b70ee; /* matches the main button gradient tone */
+  transition: color 0.3s ease;
+}
+
+.hover-link:hover {
+  color: #5d53d9; /* slightly deeper shade on hover */
+  text-decoration: underline;
+}

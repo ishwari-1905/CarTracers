@@ -1,0 +1,248 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+h1, h2, h3, h4, h5 {
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   NAVBAR STYLING
+========================= */
+/* Navbar */
+.navbar {
+  background: #0a0a23;
+  padding: 15px 0;
+  transition: background 0.4s ease-in-out;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #00b4d8 !important;
+  transition: color 0.3s;
+}
+
+.navbar-brand:hover {
+  color: #90e0ef !important;
+  transform: scale(1.05);
+}
+
+.nav-link {
+  color: #ddd !important;
+  margin: 0 10px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #00b4d8 !important;
+  transform: translateY(-3px);
+}
+
+.nav-link.active {
+  color: #00b4d8 !important;
+  border-bottom: 2px solid #00b4d8;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  background: url('../assets/images/hero-bg.jpg') center/cover no-repeat;
+  height: 70vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero .content {
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1.2s ease-in-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   CAR CARDS
+========================= */
+#carContainer .car-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#carContainer .car-card img {
+  object-fit: cover;
+  height: 220px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+#carContainer .car-card .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+#carContainer .car-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+}
+
+#carContainer .car-card .text-muted {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  color: #777;
+}
+
+#carContainer .car-card .btn {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+#carContainer .car-card .btn:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Hover Effects */
+#carContainer .car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+#carContainer .car-card:hover img {
+  transform: scale(1.05);
+}
+
+/* =========================
+   FOOTER STYLING
+========================= */
+.footer {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0a0a23; /* Matches navbar */
+  color: #ddd;
+  padding: 60px 0 20px;
+}
+
+.footer h2,
+.footer h5 {
+  color: #00b4d8;
+  font-weight: 600;
+}
+
+.footer p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer ul li {
+  margin-bottom: 0.6rem;
+}
+
+.footer ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer ul li a:hover {
+  color: #00b4d8;
+  transform: translateX(5px);
+}
+
+.social-icons a {
+  color: #ddd;
+  font-size: 1.3rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #90e0ef;
+  transform: translateY(-4px);
+}
+
+.footer hr {
+  margin: 1.5rem 0;
+  opacity: 0.2;
+  border-color: #00b4d8;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+.animate-fade {
+  opacity: 0;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 767px) {
+  #carContainer .car-card img {
+    height: 180px;
+  }
+
+  .hero {
+    height: 60vh;
+  }
+}

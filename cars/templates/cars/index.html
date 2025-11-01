@@ -1,0 +1,423 @@
+  
+
+  {% load static %}
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarTracer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/lost_list.css' %}">
+<style>
+  
+    .found-section {
+      padding: 60px 0;
+    }
+
+    .found-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #222;
+      margin-bottom: 40px;
+    }
+
+    .car-box {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .car-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .car-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #f9fafb;
+    }
+
+    .car-info {
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .car-info h5 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .car-info p {
+      margin: 0;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .found-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #28a745;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+</style>
+  </head>
+  <body>
+
+
+   <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fa-solid fa-car"></i> CarTracer</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="{% url 'index' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link " href="{% url 'lost_list' %}">Lost Cars</a></li>
+         
+          <!-- 👇 Login Button -->
+        <li class="nav-item ms-2">
+          <a href="{% url 'login' %}" class="btn btn-outline-light px-3 fw-semibold rounded-pill">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Report Lost Car
+          </a>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+ <section class="hero d-flex align-items-center justify-content-center text-center text-white mt-5"
+  style="background: url('{% static 'images/background/home.png' %}') center center / cover no-repeat; height: 80vh; position: relative;">
+
+
+
+
+    <div class="overlay"></div>
+    <div class="content">
+      <h1 class="display-5 fw-bold animate-fade">Find, Report, and Discover Cars</h1>
+      <p class="lead mb-4">Lost or found a car? CarTracer helps you connect and recover easily.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{% url 'lost_list' %}" class="btn btn-warning  px-4">View Lost Cars</a>
+       
+       </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section py-4 bg-light">
+    <div class="container">
+      <form class="d-flex shadow p-3 rounded-3 bg-white">
+        <input type="text" id="searchInput" class="form-control me-2" placeholder="Search by car name or city...">
+        <button type="button" class="btn btn-primary" onclick="searchCars()">
+          <i class="fa fa-search me-1"></i> Search
+        </button>
+      </form>
+    </div>
+  </section>
+
+<!--  -->
+<div id="lost-section" class="container my-5"></div>
+
+<script>
+fetch("{% url 'lost_list' %}")
+  .then(res => res.text())
+  .then(html => {
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
+
+    const needed = temp.querySelector("#cars-section");
+    if (!needed) {
+      document.getElementById("lost-section").innerHTML = "Section not found";
+      return;
+    }
+
+    // Select all car cards inside the section
+    const cards = needed.querySelectorAll(".car-card");
+
+    // Wrap each card inside a Bootstrap col
+    let cardHTML = "";
+    cards.forEach(card => {
+      cardHTML += `
+        <div class="col-md-3 col-sm-6 mb-4">
+          ${card.outerHTML}
+        </div>
+      `;
+    });
+
+    // Final grid layout
+    const finalHTML = `
+      <div class="row justify-content-center">
+        ${cardHTML}
+      </div>
+    `;
+
+    // Inject into main page
+    document.getElementById("lost-section").innerHTML = finalHTML;
+  })
+  .catch(err => {
+    document.getElementById("lost-section").innerHTML = "Error loading section";
+    console.error(err);
+  });
+</script>
+  
+
+
+
+
+<!--  -->
+  <section class="py-5">
+    <div class="container">
+    
+      <div class="row g-4" id="carContainer">
+        <!-- Example Card -->
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+           
+  <img src="{% static 'images/cars/Mahindra XUV 3XO.png' %}" class="card-img-top" alt="Mahindra XUV 3XO" width="400">
+
+            <div class="card-body text-center">
+              <h5 class="card-title">Mahindra XUV 3XO</h5>
+              <p class="text-muted">Missing Since: 21 july 2025</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+           <img src="{% static 'images/cars/tatanexton.png' %}" class="card-img-top" alt="Tata Nexon" width="400">
+ 
+           
+            <div class="card-body text-center">
+              <h5 class="card-title">Tata Nexon</h5>
+              <p class="text-muted">Missing Since: 21 apr 2025</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+          <img src="{% static 'images/cars/Tata Punch.png' %}" class="card-img-top" alt="Tata Punch" width="400">
+ 
+         
+            
+            <div class="card-body text-center">
+              <h5 class="card-title">Tata Punch</h5>
+              <p class="text-muted">Missing Since: 3 jan 2025</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+                      <img src="{% static 'images/cars/Hatchback.png' %}" class="card-img-top" alt="Maruti Swift" width="400">
+
+                       <div class="card-body text-center">
+              <h5 class="card-title">Maruti Swift</h5>
+              <p class="text-muted">Missing Since: 30 jun 2022</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="py-5">
+    <div class="container">
+    
+      <div class="row g-4" id="carContainer">
+        <!-- Example Card -->
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+              <img src="{% static 'images/cars/sedan.png' %}" class="card-img-top" alt="sedan" width="400">
+
+            <div class="card-body text-center">
+              <h5 class="card-title">Sedan</h5>
+              <p class="text-muted">Missing Since: 10 apr 2023</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+            <img src="{% static 'images/cars/Ford Ranger.png' %}" class="card-img-top" alt="Ford Ranger" width="400">
+ 
+            <div class="card-body text-center">
+              <h5 class="card-title">Ford Ranger</h5>
+              <p class="text-muted">Missing Since: 2 dec 2022</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+          <img src="{% static 'images/cars/Kia Carnival.png' %}" class="card-img-top" alt="Kia Carnival" width="400">
+ 
+
+            <div class="card-body text-center">
+              <h5 class="card-title">Kia Carnival</h5>
+              <p class="text-muted">Missing Since: 29 feb 2024</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card car-card shadow-sm hover-scale">
+          <img src="{% static 'images/cars/Lamborghini Huracan.png' %}" class="card-img-top" alt="Lamborghini Huracan" width="400">
+            <div class="card-body text-center">
+              <h5 class="card-title">Lamborghini Huracan</h5>
+              <p class="text-muted">Missing Since: 21 jan 2024</p>
+              <a href="cars.html" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end of section -->
+
+<!--  -->
+    <section class="found-section">
+    <div class="container">
+      <h2 class="found-title">Found Cars</h2>
+      <div class="row g-4">
+
+        <!-- Car 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="car-box">
+            <span class="found-badge">Found</span>
+            <img src="{% static 'images/cars/Kia Carnival.png' %}" alt="Mahindra XUV 3XO">
+            <div class="car-info">
+              <h5>Mahindra XUV 3XO</h5>
+              <p><strong>Missing Since:</strong> 21 July 2025</p>
+              <p><strong>Found On:</strong> 25 July 2025</p>
+              <p><strong>Area:</strong> Pune</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="car-box">
+            <span class="found-badge">Found</span>
+            <img src="{% static 'images/cars/tatanexton.png' %}" alt="Tata Nexon">
+            <div class="car-info">
+              <h5>Tata Nexon</h5>
+              <p><strong>Missing Since:</strong> 21 Apr 2025</p>
+              <p><strong>Found On:</strong> 29 Apr 2025</p>
+              <p><strong>Area:</strong> Mumbai</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="car-box">
+            <span class="found-badge">Found</span>
+            <img src="{% static 'images/cars/tatapunch.png' %}" alt="Tata Punch">
+            <div class="car-info">
+              <h5>Tata Punch</h5>
+              <p><strong>Missing Since:</strong> 3 Jan 2025</p>
+              <p><strong>Found On:</strong> 10 Jan 2025</p>
+              <p><strong>Area:</strong> Nashik</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="car-box">
+            <span class="found-badge">Found</span>
+            <img src="{% static 'images/cars/coupe.png' %}" alt="Maruti Swift">
+            <div class="car-info">
+              <h5>Maruti Swift</h5>
+              <p><strong>Missing Since:</strong> 30 Jun 2022</p>
+              <p><strong>Found On:</strong> 5 Jul 2022</p>
+              <p><strong>Area:</strong> Nagpur</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>  <!--  -->
+  <!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand & About -->
+      <div class="col-lg-4 col-md-6">
+        <h2 class="fw-bold mb-3">CarTracer</h2>
+        <p>
+          CarTracer is your trusted platform to report and recover lost or found cars. 
+          Connect with others, stay informed, and bring your car home safely.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="lost.html">Report Lost Car</a></li>
+          <li><a href="found.html">Report Found Car</a></li>
+         
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Social -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold mb-3">Stay Connected</h5>
+        <p>Follow us on social media and stay updated:</p>
+        <div class="social-icons d-flex gap-3 mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom text-center">
+      <p class="mb-0">&copy; 2025 <strong>CarTracer</strong>. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'javascript/script.js' %}"></script>
+  
+  </body>
+  </html>

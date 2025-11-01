@@ -1,0 +1,125 @@
+  {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | CarTracer</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f3f6fb;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .about-section {
+      padding: 80px 0;
+    }
+
+    .about-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .about-image {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    .about-title {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #222;
+    }
+
+    .about-text {
+      font-size: 1rem;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    .highlight {
+      background: #e6f4ff;
+      color: #0d6efd;
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .about-card {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+ <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fa-solid fa-car"></i> CarTracer</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="{% url 'index' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link " href="{% url 'lost_list' %}">Lost Cars</a></li>
+         
+          <!-- 👇 Login Button -->
+        <li class="nav-item ms-2">
+          <a href="{% url 'login' %}" class="btn btn-outline-light px-3 fw-semibold rounded-pill">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Report Lost Car
+          </a>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="about-section">
+    <div class="container">
+      <div class="about-card">
+        <div class="row align-items-center g-4">
+          
+          <div class="col-md-6">
+            <img src="https://cdn-icons-png.flaticon.com/512/7435/7435637.png" alt="CarTracer About" class="about-image">
+          </div>
+
+          <div class="col-md-6">
+            <span class="highlight">About CarTracer</span>
+            <h2 class="about-title">Reuniting People with Their Lost Cars</h2>
+            <p class="about-text">
+              <strong>CarTracer</strong> is a simple and heartfelt initiative built to help people 
+              report and recover their lost vehicles easily. Whether your car went missing yesterday or last year, 
+              our goal is to make sure every found car finds its way back to its owner.
+            </p>
+            <p class="about-text">
+              We’re not just a database — we’re a community-driven platform where users share details, 
+              stay updated, and bring hope back to vehicle owners across cities.
+            </p>
+            <p class="about-text mb-0">
+              💙 <em>Because every car has a story — and we help it find its way home.</em>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
